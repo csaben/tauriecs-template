@@ -14,7 +14,7 @@ cargo_generate_version = ">=0.18"
 ignore = ["cargo-generate.toml", "TEMPLATE_NOTES.md"]
 
 [placeholders]
-identifier = { type = "string", prompt = "Tauri bundle identifier (reverse-DNS)", default = "org.example.{{project-name | replace: '-', '' | downcase}}", regex = "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" }
+identifier = { type = "string", prompt = "Tauri bundle identifier (reverse-DNS)", default = "org.example.app", regex = "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" }
 description = { type = "string", prompt = "One-line project description", default = "A bevy_ecs + Tauri + tiny-skia simulator" }
 include_remote = { type = "bool", prompt = "Include sim-py + Flask remote pathway? (LLM/MCP-ready)", default = true }
 include_demo = { type = "bool", prompt = "Include the sphere demo (sample systems on top of an STL)?", default = true }
