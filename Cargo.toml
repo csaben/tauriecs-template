@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["src-tauri", "crates/sim", "crates/sim-render"]
+# sim-py (when included) is a detached Python-extension crate with its own
+# workspace; keep it out of `--workspace` builds so they don't require PyO3
+# or a Python interpreter.
+exclude = ["crates/sim-py"]
+
+# Profiles only take effect from the workspace root. Give dependencies
+# (notably bevy_ecs) light optimization in dev builds while keeping the
+# project's own crates fast to compile.
+[profile.dev]
+[profile.dev.package."*"]
+opt-level = 2

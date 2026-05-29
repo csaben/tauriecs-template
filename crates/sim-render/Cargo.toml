@@ -1,0 +1,9 @@
+[package]
+name = "sim-render"
+version = "0.1.0"
+description = "Server-side rasterizer: top-down view of mesh + entity positions via tiny-skia"
+edition = "2021"
+rust-version = "1.77"
+
+[dependencies]
+tiny-skia = "0.11"

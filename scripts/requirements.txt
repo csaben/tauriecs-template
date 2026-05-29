@@ -1,0 +1,3 @@
+# sim_server.py — HTTP bridge in front of the built sim_py extension so
+# Tauri (with SIM_REMOTE set) can attach to a Python-owned sim.
+flask>=3.0

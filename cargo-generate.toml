@@ -1,0 +1,41 @@
+# cargo-generate manifest. Drives the `cargo generate` prompts and the
+# conditional file inclusion that strips remote/demo bits when the user
+# opts out.
+#
+# Run:
+#   cargo generate --git <this repo> --name my-sim
+# or, locally:
+#   cargo generate --path D:\Code\tauriecs-template --name my-sim
+
+[template]
+cargo_generate_version = ">=0.18"
+# Files inside the template repo that are never materialized into the
+# generated project (this manifest itself, internal scratch, etc.).
+ignore = ["cargo-generate.toml", "TEMPLATE_NOTES.md"]
+
+[placeholders]
+identifier = { type = "string", prompt = "Tauri bundle identifier (reverse-DNS)", default = "org.example.{{project-name | replace: '-', '' | downcase}}", regex = "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" }
+description = { type = "string", prompt = "One-line project description", default = "A bevy_ecs + Tauri + tiny-skia simulator" }
+include_remote = { type = "bool", prompt = "Include sim-py + Flask remote pathway? (LLM/MCP-ready)", default = true }
+include_demo = { type = "bool", prompt = "Include the sphere demo (sample systems on top of an STL)?", default = true }
+
+# When the user opts out of remote, drop the whole Python pathway: the
+# PyO3 crate, the Flask server, and the Tauri-side HTTP client.
+[conditional.'!include_remote']
+ignore = [
+  "crates/sim-py",
+  "scripts",
+  "src-tauri/src/remote.rs",
+]
+
+# When the user opts out of the sphere demo, drop the demo-specific files.
+# Generic plumbing (Position/Velocity components, mesh loading, SimState
+# scaffolding, the 2D toggle) stays — lib.rs uses inline conditionals to
+# wire the demo schedule only when present.
+[conditional.'!include_demo']
+ignore = [
+  "crates/sim/src/sampling.rs",
+  "crates/sim/src/systems.rs",
+  "crates/sim/src/walk.rs",
+  "src/components/Spheres.tsx",
+]

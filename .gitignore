@@ -1,0 +1,20 @@
+# dependencies / build output
+node_modules/
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# generated icon source (regenerate with `tauri icon`)
+src-tauri/icon-source.png
+
+# built Python extension
+*.pyd
+
+# python bytecode cache
+__pycache__/
+*.pyc
+
+# editor / OS
+.DS_Store
+*.log

@@ -1,0 +1,18 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+description = "{{description}}"
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }{% if include_remote %}
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+base64 = "0.22"{% endif %}
+sim = { path = "../crates/sim", features = ["render"] }

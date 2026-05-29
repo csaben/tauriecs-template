@@ -1,0 +1,19 @@
+[package]
+name = "sim-py"
+version = "0.1.0"
+description = "PyO3 Python bindings for the headless sim crate"
+edition = "2021"
+
+[lib]
+name = "sim_py"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.28", features = ["extension-module"] }
+sim = { path = "../sim", features = ["render"] }
+
+# Detached from the repo's main workspace: building the Python extension pulls
+# in PyO3 (and a Python interpreter at build time), which we don't want
+# infecting `cargo check --workspace`, `tauri dev`, or `cargo test -p sim`.
+# This crate has its own target/ and Cargo.lock.
+[workspace]
