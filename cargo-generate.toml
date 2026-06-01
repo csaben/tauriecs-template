@@ -12,7 +12,12 @@ cargo_generate_version = ">=0.18"
 # Files inside the template repo that are never materialized into the
 # generated project (this manifest itself, internal scratch, etc.).
 ignore = ["cargo-generate.toml", "TEMPLATE_NOTES.md"]
-
+exclude = [
+    "src-tauri/icons/**",
+    "**/*.png",
+    "**/*.ico",
+    "**/*.icns",
+]
 [placeholders]
 identifier = { type = "string", prompt = "Tauri bundle identifier (reverse-DNS)", default = "org.example.app", regex = "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" }
 description = { type = "string", prompt = "One-line project description", default = "A bevy_ecs + Tauri + tiny-skia simulator" }
